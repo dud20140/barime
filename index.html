@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://dud20140.github.io/barime/img/hero.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" async></script>
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" async></script>
 <style>
 /*
   ✦ 바리메농부와 육지며느리 — 제주 애월 직거래 농산물 (2026 에디토리얼 D2C 리디자인)
@@ -1049,19 +1049,29 @@ section{scroll-margin-top:12px}
   var addrInput = $('#f-addr');
   var addrDetail = $('#f-addr-detail');
   var addrSearchBtn = $('#addrSearchBtn');
-  var POSTCODE_SRC = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+  /* 다음 우편번호 서비스: 2027년부터 t1.daumcdn.net 이 종료되어 t1.kakaocdn.net 을 먼저 쓰고, 안 되면 옛 주소로 한 번 더 시도 */
+  var POSTCODE_SRCS = [
+    'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js',
+    'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'
+  ];
   var postcodePromise = null;
 
   function loadPostcode() {
     if (window.daum && window.daum.Postcode) return Promise.resolve(true);
     if (postcodePromise) return postcodePromise;
     postcodePromise = new Promise(function (resolve) {
-      var s = document.createElement('script');
-      s.src = POSTCODE_SRC;
-      s.async = true;
-      s.onload = function () { resolve(!!(window.daum && window.daum.Postcode)); };
-      s.onerror = function () { postcodePromise = null; resolve(false); };
-      document.head.appendChild(s);
+      function tryAt(i) {
+        if (i >= POSTCODE_SRCS.length) { postcodePromise = null; resolve(false); return; }
+        var s = document.createElement('script');
+        s.src = POSTCODE_SRCS[i];
+        s.async = true;
+        s.onload = function () {
+          if (window.daum && window.daum.Postcode) resolve(true); else tryAt(i + 1);
+        };
+        s.onerror = function () { tryAt(i + 1); };
+        document.head.appendChild(s);
+      }
+      tryAt(0);
     });
     return postcodePromise;
   }
