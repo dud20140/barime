@@ -952,9 +952,6 @@ section{scroll-margin-top:12px}
     lines.push('배송 주소: ' + v.addr);
     if (v.sender) lines.push('보내는 분: ' + v.sender);
     if (v.memo) lines.push('요청사항: ' + v.memo.replace(/\s*\n\s*/g, ' / '));
-    lines.push('입금 계좌: ' + ACCOUNT_TEXT);
-    lines.push('문의 · 문자 수신: ' + SMS_NUMBER);
-    lines.push('농장 주소: ' + FARM_ADDRESS);
     return lines.join('\n');
   }
 
