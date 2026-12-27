@@ -1060,13 +1060,23 @@ section{scroll-margin-top:12px}
     if (window.daum && window.daum.Postcode) return Promise.resolve(true);
     if (postcodePromise) return postcodePromise;
     postcodePromise = new Promise(function (resolve) {
+      var settled = false;
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (!ok) postcodePromise = null;
+        resolve(ok);
+      }
+      var timer = setTimeout(function () { finish(false); }, 5000);
       function tryAt(i) {
-        if (i >= POSTCODE_SRCS.length) { postcodePromise = null; resolve(false); return; }
+        if (settled) return;
+        if (i >= POSTCODE_SRCS.length) { finish(false); return; }
         var s = document.createElement('script');
         s.src = POSTCODE_SRCS[i];
         s.async = true;
         s.onload = function () {
-          if (window.daum && window.daum.Postcode) resolve(true); else tryAt(i + 1);
+          if (window.daum && window.daum.Postcode) finish(true); else tryAt(i + 1);
         };
         s.onerror = function () { tryAt(i + 1); };
         document.head.appendChild(s);
