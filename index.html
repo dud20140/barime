@@ -218,7 +218,7 @@ section{scroll-margin-top:12px}
 .sheet-intro strong{font-weight:600;color:var(--ink)}
 .form-grid{display:grid;gap:12px;margin-top:20px}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.field label,.receipt legend{padding:0;font-size:.79rem;font-weight:600;letter-spacing:-0.01em;line-height:1.4;color:var(--ink-2)}
+.field label{padding:0;font-size:.79rem;font-weight:600;letter-spacing:-0.01em;line-height:1.4;color:var(--ink-2)}
 .req{margin-left:4px;color:var(--beet);font-size:.72rem;font-weight:600}
 .opt-tag{margin-left:4px;color:var(--ink-3);font-size:.72rem;font-weight:500}
 .field input,.field textarea,.track-row input{
@@ -231,13 +231,6 @@ section{scroll-margin-top:12px}
 .field input::placeholder,.field textarea::placeholder,.track-row input::placeholder{color:var(--ink-3);opacity:1;font-weight:400}
 .field input:focus,.field textarea:focus,.track-row input:focus{outline:none;background:var(--surface);border-color:var(--forest);box-shadow:0 0 0 3px var(--forest-soft)}
 .field input.is-invalid,.field textarea.is-invalid,.track-row input.is-invalid{border-color:var(--beet);background:var(--surface);box-shadow:0 0 0 3px var(--beet-soft)}
-.receipt{margin:20px 0 0;padding:0;border:0;min-width:0;display:flex;flex-direction:column;gap:10px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--cream);border-radius:999px}
-.seg label{position:relative;display:block}
-.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;margin:0}
-.seg-txt{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border-radius:999px;font-size:.84rem;font-weight:600;letter-spacing:-0.015em;color:var(--ink-2);text-align:center;cursor:pointer;user-select:none;transition:background .18s ease,color .18s ease}
-.seg input:checked + .seg-txt{background:var(--btn-bg);color:var(--btn-fg)}
-.seg input:focus-visible + .seg-txt{outline:2px solid var(--focus);outline-offset:2px}
 .memo{margin-top:16px}
 
 .bank{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;padding:16px;margin-top:18px;background:var(--cream);border-radius:18px}
@@ -437,7 +430,6 @@ section{scroll-margin-top:12px}
     <p class="hero-lead">직접 재배한 제주산 농산물, 농부가 직접 보내드립니다.</p>
     <ul class="hero-tags">
       <li class="hero-tag">농협택배 농장직배송 · 전 상품 무료배송</li>
-      <li class="hero-tag">현금영수증 발급 가능</li>
     </ul>
     <a class="hero-cta" href="#items">오늘의 작물 보기
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -702,24 +694,6 @@ section{scroll-margin-top:12px}
               </div>
             </div>
 
-            <fieldset class="receipt">
-              <legend>현금영수증</legend>
-              <div class="seg">
-                <label>
-                  <input type="radio" name="receipt" id="crNone" value="none" checked>
-                  <span class="seg-txt">신청 안 함</span>
-                </label>
-                <label>
-                  <input type="radio" name="receipt" id="crUse" value="use">
-                  <span class="seg-txt">현금영수증 신청</span>
-                </label>
-              </div>
-              <div class="field" id="crField" hidden>
-                <label for="f-cr">현금영수증 번호 (휴대폰번호 또는 현금영수증 번호)</label>
-                <input id="f-cr" name="receiptNo" type="text" inputmode="numeric" autocomplete="off" placeholder="예) 010-1234-5678">
-              </div>
-            </fieldset>
-
             <div class="field memo">
               <label for="f-memo">요청사항<span class="opt-tag">선택</span></label>
               <textarea id="f-memo" name="memo" rows="3" placeholder="예) 문 앞에 놓아 주세요, 배송 요청 시간 등"></textarea>
@@ -758,7 +732,6 @@ section{scroll-margin-top:12px}
           <p class="pay-note">
             주문서를 보내고 위 계좌로 입금해 주시면, 입금 확인 후 <strong>농협택배 농장직배송</strong>으로 보내드려요.
             발송부터 배송 완료까지는 아래 <a href="#track">농협택배 배송조회</a>에서 확인하실 수 있어요.
-            (현금영수증 발급 가능)
           </p>
 
           <div class="actions">
@@ -847,7 +820,6 @@ section{scroll-margin-top:12px}
             <div><dt>사업자</dt><dd>상호 바리메농부와 육지며느리 · 대표자 박순영<br>사업자등록번호 <span class="nowrap">161-92-01691</span></dd></div>
             <div><dt>인스타그램</dt><dd><a href="https://www.instagram.com/jeju_barime_farmer/" target="_blank" rel="noopener">@jeju_barime_farmer</a></dd></div>
             <div><dt>입금 계좌</dt><dd>농협 352-1374-0026-13 (예금주 박순영)</dd></div>
-            <div><dt>세무</dt><dd>현금영수증 발급 가능</dd></div>
           </dl>
         </div>
       </div>
@@ -986,14 +958,11 @@ section{scroll-margin-top:12px}
   function val(id) { return ($(id).value || '').trim(); }
 
   function formValues() {
-    var useReceipt = $('#crUse').checked;
     return {
       name: val('#f-name'),
       phone: val('#f-phone'),
       addr: val('#f-addr'),
       sender: val('#f-sender'),
-      useReceipt: useReceipt,
-      cr: useReceipt ? val('#f-cr') : '',
       memo: val('#f-memo')
     };
   }
@@ -1013,7 +982,6 @@ section{scroll-margin-top:12px}
     lines.push('연락처: ' + v.phone);
     lines.push('배송 주소: ' + v.addr);
     if (v.sender) lines.push('보내는 분: ' + v.sender);
-    lines.push('현금영수증: ' + (v.useReceipt ? v.cr : '신청 안 함'));
     if (v.memo) lines.push('요청사항: ' + v.memo.replace(/\s*\n\s*/g, ' / '));
     lines.push('입금 계좌: ' + ACCOUNT_TEXT);
     lines.push('문의 · 문자 수신: ' + SMS_NUMBER);
@@ -1035,7 +1003,6 @@ section{scroll-margin-top:12px}
     if (!v.name) return { ok: false, msg: '받는 분 성함을 입력해 주세요.', el: $('#f-name') };
     if (digitsOf(v.phone).length < 9) return { ok: false, msg: '연락처를 정확하게 입력해 주세요. (예: 010-1234-5678)', el: $('#f-phone') };
     if (v.addr.length < 3) return { ok: false, msg: '배송 주소를 입력해 주세요. (도로명·동·호수까지)', el: $('#f-addr') };
-    if (v.useReceipt && digitsOf(v.cr).length < 8) return { ok: false, msg: '현금영수증 번호(휴대폰번호)를 입력해 주세요.', el: $('#f-cr') };
     return { ok: true };
   }
 
@@ -1127,17 +1094,6 @@ section{scroll-margin-top:12px}
     });
   });
 
-  /* ---------- 현금영수증 ---------- */
-  var crField = $('#crField');
-  function syncReceipt() {
-    var use = $('#crUse').checked;
-    crField.hidden = !use;
-    if (use) {
-      setTimeout(function () { try { $('#f-cr').focus({ preventScroll: true }); } catch (e) { $('#f-cr').focus(); } }, 60);
-    }
-  }
-  $$('input[name="receipt"]').forEach(function (r) { r.addEventListener('change', syncReceipt); });
-
   /* ---------- 입력할 때마다 갱신 ---------- */
   $$('#orderForm input, #orderForm textarea').forEach(function (el) {
     el.addEventListener('input', function () {
@@ -1185,7 +1141,6 @@ section{scroll-margin-top:12px}
     document.documentElement.style.setProperty('--bar-h', h + 'px');
   }
 
-  syncReceipt();
   syncTrack();
   refresh();
   syncBarHeight();
