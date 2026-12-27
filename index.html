@@ -46,10 +46,6 @@
   --shadow-bar:0 -1px 0 var(--line), 0 -8px 24px rgba(0,0,0,0.05);
   --toast-bg:#141915;
   --toast-fg:#FFFFFF;
-  --foot-bg:#16382A;
-  --foot-ink:rgba(255,255,255,0.66);
-  --foot-strong:#FFFFFF;
-  --foot-line:rgba(255,255,255,0.14);
   --font:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
 }
 @media (prefers-color-scheme: dark){
@@ -75,10 +71,6 @@
     --shadow-bar:0 -1px 0 var(--line), 0 -8px 24px rgba(0,0,0,0.4);
     --toast-bg:#F2F0EA;
     --toast-fg:#141915;
-    --foot-bg:#0B1611;
-    --foot-ink:rgba(255,255,255,0.6);
-    --foot-strong:#F2F0EA;
-    --foot-line:rgba(255,255,255,0.12);
   }
 }
 html{-webkit-text-size-adjust:100%}
@@ -309,11 +301,8 @@ section{scroll-margin-top:12px}
 .facts dd{margin:0;font-size:.85rem;font-weight:500;line-height:1.6;letter-spacing:-0.015em;word-break:keep-all}
 .facts a{font-weight:600;color:var(--forest);text-underline-offset:3px}
 
-/* ── 푸터 ── */
-.foot{background:var(--foot-bg);color:var(--foot-ink);padding:26px 0 calc(110px + env(safe-area-inset-bottom))}
-.foot-inner{text-align:center;font-size:.76rem;font-weight:400;line-height:1.7;letter-spacing:-0.01em}
-.foot p{margin:0}
-.foot .mark{display:block;margin-bottom:4px;color:var(--foot-strong);font-size:.82rem;font-weight:600;letter-spacing:-0.01em}
+/* ── 마지막 섹션이 아래 고정 주문 바에 가리지 않도록 ── */
+.band:last-child{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 
 /* ── 아래 고정 주문 바 & 토스트 ── */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bar-bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:var(--shadow-bar);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
@@ -382,7 +371,7 @@ section{scroll-margin-top:12px}
   .track-box label,.track-box .hint{grid-column:1/-1}
   .track-row{grid-column:1}
   .track-box > .btn-green{grid-column:2;min-height:52px}
-  .foot{padding:30px 0 calc(116px + env(safe-area-inset-bottom))}
+  .band:last-child{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 }
 @media (min-width:760px){
   .hero{height:min(82svh,720px)}
@@ -822,13 +811,6 @@ section{scroll-margin-top:12px}
   </section>
 
 </main>
-
-<footer class="foot">
-  <div class="wrap foot-inner">
-    <span class="mark">바리메농부와 육지며느리</span>
-    <p>무료배송 · 현금영수증 발급 가능</p>
-  </div>
-</footer>
 
 <!-- 아래 고정 바 -->
 <div class="bar" id="orderBar">
