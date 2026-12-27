@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<title>바리메농부 직거래 주문</title>
+<style>
+/*
+  ✦ 바리메농부와 육지며느리 — 제주 직거래 마켓
+  이 페이지가 무엇일 수 있는지, 서로 다른 재료·색 셋:
+  1) 노란 유채밭 가격 팻말 — 유채꽃 노랑 판에 검정 마커 글씨와 종이 카드 (이전 디자인, 버림)
+  2) 농장직배송 골판지 택배 상자 — 크라프트 갈색 바탕에 검은 잉크 도장
+  3) 화사한 제주 로컬 마켓 진열대 — 크림 화이트(#FAF8F4) 바탕에 순백(#FFFFFF) 카드,
+     제주 초록(#166534)과 체리·비트 레드(#A61C3C) 포인트
+  고른 것: 3) 화사한 제주 감성 마켓형.
+  사용자가 고른 방향대로, 마켓컬리·제주 감성 로컬 스토어처럼 깨끗하고 화사하게.
+  바탕: 크림 화이트 #FAF8F4 (어두운 모드에서는 불 끈 웜차콜 #161513)
+  카드: 순백 #FFFFFF + 아주 얇은 헤어라인 보더 1px solid rgba(20,70,45,.10) + 부드러운 그림자
+  포인트: 산뜻한 제주 초록 #166534(주문·담기 버튼, 배지) / 체리·비트 레드 #A61C3C(가격·제목 강조)
+  여백은 넉넉히, 모서리는 둥글게, 사진은 카드 가득 채워 진열대 위 작물처럼 보이게.
+  글씨: 제목·상품명 Hahmlet, 가격·본문 Pretendard
+*/
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ground:#FAF8F4;
+  --surface:#FFFFFF;
+  --surface-2:#F6F3EC;
+  --ink:#1B2A22;
+  --ink-soft:#5C6B63;
+  --ink-faint:#8A968F;
+  --line:rgba(20,70,45,0.10);
+  --line-strong:rgba(20,70,45,0.18);
+  --brand:#166534;
+  --brand-ink:#166534;
+  --on-brand:#FFFFFF;
+  --brand-soft:#EAF4EE;
+  --brand-soft-line:rgba(22,101,52,0.16);
+  --berry:#A61C3C;
+  --berry-soft:#FBEBEF;
+  --berry-line:rgba(166,28,60,0.16);
+  --shadow-sm:0 1px 2px rgba(20,60,40,.04), 0 6px 18px rgba(20,60,40,.05);
+  --shadow-md:0 2px 4px rgba(20,60,40,.04), 0 14px 34px rgba(20,60,40,.09);
+  --shadow-bar:0 -1px 0 var(--line), 0 -10px 26px rgba(20,60,40,.07);
+  --shadow-brand:0 6px 16px rgba(22,101,52,.22);
+  --bar-bg:rgba(255,255,255,0.92);
+  --toast-bg:#1B2A22;
+  --toast-fg:#FAF8F4;
+  --focus:#166534;
+  --font-reading:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --font-display:"Hahmlet","Nanum Myeongjo",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#161513;
+    --surface:#201F1C;
+    --surface-2:#292824;
+    --ink:#F3EFE7;
+    --ink-soft:#B8B2A6;
+    --ink-faint:#8E897F;
+    --line:rgba(255,255,255,0.08);
+    --line-strong:rgba(255,255,255,0.16);
+    --brand:#1E7A4C;
+    --brand-ink:#7ACFA0;
+    --on-brand:#FFFFFF;
+    --brand-soft:#1C2B23;
+    --brand-soft-line:rgba(122,207,160,0.22);
+    --berry:#F28CA1;
+    --berry-soft:#33202A;
+    --berry-line:rgba(242,140,161,0.24);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25);
+    --shadow-md:0 2px 4px rgba(0,0,0,.3), 0 14px 34px rgba(0,0,0,.4);
+    --shadow-bar:0 -1px 0 var(--line), 0 -10px 26px rgba(0,0,0,.35);
+    --shadow-brand:0 6px 16px rgba(0,0,0,.35);
+    --bar-bg:rgba(32,31,28,0.92);
+    --toast-bg:#F3EFE7;
+    --toast-fg:#1B1A18;
+    --focus:#7ACFA0;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:var(--font-reading);
+  font-size:17px;
+  line-height:1.55;
+  color:var(--ink);
+  background-color:var(--ground);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+img{max-width:100%;display:block}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,5.6vw,2rem);line-height:1.2;margin:0;letter-spacing:-.01em;word-break:keep-all}
+h3{font-family:var(--font-display);font-weight:800;margin:0;line-height:1.25;word-break:keep-all}
+[hidden]{display:none !important}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+.page{max-width:1120px;margin:0 auto;padding:18px 18px calc(140px + env(safe-area-inset-bottom))}
+
+/* ── 머리말: 농장 소개 ── */
+.hero{display:grid;gap:22px;padding-top:6px}
+.loc{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 13px 6px 11px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:700;color:var(--brand-ink);box-shadow:var(--shadow-sm)}
+.loc svg{width:15px;height:15px;flex:none}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.2rem,10vw,3.9rem);line-height:1.12;margin:14px 0 0;letter-spacing:-.02em;word-break:keep-all}
+h1 .h1-line{display:block}
+h1 em{font-style:normal;color:var(--berry)}
+.lead{margin:12px 0 0;font-size:1.02rem;font-weight:600;color:var(--ink-soft);word-break:keep-all}
+.badges{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:16px 0 0}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:13.5px;font-weight:700;line-height:1.35;word-break:keep-all}
+.badge .ico{width:16px;height:16px}
+.badge-ship{background:var(--brand-soft);color:var(--brand-ink);border:1px solid var(--brand-soft-line)}
+.badge-tax{background:var(--berry-soft);color:var(--berry);border:1px solid var(--berry-line)}
+.hero-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;min-height:44px;font-size:15px;font-weight:700;color:var(--brand-ink);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s}
+.hero-link .ico{width:16px;height:16px}
+.hero-link:hover{border-bottom-color:currentColor}
+.hero-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-md)}
+.hero-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.hero-cap{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.93);color:#14532D;font-size:13px;font-weight:700;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero-cap .dot{width:7px;height:7px;border-radius:50%;background:#22A05A;flex:none}
+
+/* ── 섹션 공통 ── */
+section{margin-top:46px;scroll-margin-top:14px}
+.sec-head p{margin:7px 0 0;font-size:.95rem;font-weight:600;color:var(--ink-soft);word-break:keep-all}
+.grid{display:grid;gap:16px;margin-top:20px}
+.grid > *{min-width:0}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+/* ── 상품 카드 (모바일 2열 컴팩트 진열: 1·2 / 3·4) ── */
+.product{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);overflow:hidden;transition:box-shadow .2s ease}
+.product-media{padding:6px 6px 0}
+.product-photo{aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--surface-2)}
+.product-photo img{width:100%;height:100%;object-fit:cover}
+.product-photo img.swap{animation:swapIn .28s ease-out}
+@keyframes swapIn{from{opacity:.35;transform:scale(1.015)}to{opacity:1;transform:none}}
+.thumbs{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;padding:0 1px 1px}
+.thumb{flex:0 0 auto;width:44px;height:44px;padding:0;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:var(--surface-2);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,transform .1s}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb:active{transform:scale(.95)}
+.thumb.is-active{border-color:var(--brand-ink);box-shadow:0 0 0 2px var(--brand-soft)}
+.thumb:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.product-body{display:flex;flex-direction:column;gap:3px;flex:1;padding:10px 10px 12px}
+.product-body h3{font-size:1rem;line-height:1.3}
+.product-body .desc{margin:0;font-size:.76rem;font-weight:600;line-height:1.42;color:var(--ink-soft);word-break:keep-all}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:10px}
+.opt{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:7px 5px 6px;background:var(--surface-2);border:1px solid transparent;border-radius:13px;transition:background .15s,border-color .15s}
+.opt.is-picked{background:var(--brand-soft);border-color:var(--brand-soft-line)}
+.opt-info{display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:2px;min-width:0;line-height:1.2}
+.opt-label{flex:0 1 auto;min-width:0;font-size:clamp(11px,3.2vw,13.5px);font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.opt-price{flex:none;font-size:clamp(12.5px,3.7vw,15px);font-weight:800;color:var(--berry);font-variant-numeric:tabular-nums;white-space:nowrap}
+.opt-price small{font-size:.72em;font-weight:700;margin-left:1px}
+.stepper{display:flex;align-items:center;justify-content:center;gap:4px;flex:none}
+.step-btn{width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--line-strong);border-radius:50%;background:var(--surface);color:var(--ink);font-size:20px;font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .08s,background .12s}
+.step-btn:active{transform:scale(.93)}
+.step-btn[disabled]{opacity:.3;cursor:default;transform:none}
+.step-btn.plus{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-size:21px;box-shadow:var(--shadow-brand)}
+.qty{min-width:1.8ch;text-align:center;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ── 계절별 대표 작물 ── */
+.seasons{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.season{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.season-photo{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--surface-2)}
+.season-photo img{width:100%;height:100%;object-fit:cover}
+.season-when{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.93);color:#14532D;font-size:12.5px;font-weight:800;line-height:1.55;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.season-body{display:flex;flex-direction:column;gap:4px;padding:12px 14px 15px}
+.season h3{font-size:1.12rem}
+.season p{margin:0;font-size:.85rem;font-weight:600;line-height:1.45;color:var(--ink-soft);word-break:keep-all}
+
+/* ── 주문서 & 입금 ── */
+.checkout{display:grid;gap:18px;margin-top:46px}
+.checkout > section{margin-top:0}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-sm);padding:22px 18px 24px}
+.sheet-intro{margin:7px 0 0;font-size:.93rem;font-weight:600;color:var(--ink-soft);word-break:keep-all}
+.form-grid{display:grid;gap:14px;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.receipt legend{font-size:14.5px;font-weight:700;line-height:1.35;padding:0}
+.req{margin-left:4px;color:var(--berry);font-size:12.5px;font-weight:700}
+.opt-tag{margin-left:4px;color:var(--ink-faint);font-size:12.5px;font-weight:600}
+.field input,.field textarea,.track-row input{width:100%;min-height:52px;padding:12px 14px;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;font-size:16px;font-weight:600;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.field textarea{min-height:88px;line-height:1.5;resize:vertical}
+.field input::placeholder,.field textarea::placeholder,.track-row input::placeholder{color:var(--ink-faint);opacity:1;font-weight:500}
+.field input:focus,.field textarea:focus,.track-row input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.field input.is-invalid,.field textarea.is-invalid,.track-row input.is-invalid{border-color:var(--berry);box-shadow:0 0 0 3px var(--berry-soft)}
+.receipt{margin:18px 0 0;padding:0;border:0;min-width:0;display:flex;flex-direction:column;gap:9px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;inset:0;opacity:0;pointer-events:none}
+.seg-txt{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 10px;border-radius:999px;font-size:14.5px;font-weight:700;color:var(--ink-soft);text-align:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,box-shadow .15s}
+.seg input:checked + .seg-txt{background:var(--brand);color:var(--on-brand);box-shadow:var(--shadow-brand)}
+.seg input:focus-visible + .seg-txt{outline:3px solid var(--focus);outline-offset:2px}
+.memo{margin-top:16px}
+
+.bank{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;padding:16px;margin-top:16px;background:var(--brand-soft);border:1px solid var(--brand-soft-line);border-radius:20px}
+.bank-info{min-width:0}
+.bank-name{display:inline-block;padding:2px 9px;margin-right:7px;border-radius:999px;background:var(--brand);color:var(--on-brand);font-size:13px;font-weight:800;vertical-align:middle}
+.bank-acct{font-size:clamp(1.22rem,5.4vw,1.55rem);font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:middle;color:var(--ink)}
+.bank-holder{display:block;margin-top:4px;font-size:14px;font-weight:600;color:var(--ink-soft)}
+.bank .btn{min-height:46px;padding:8px 15px;font-size:14.5px}
+.pay-note{margin:14px 0 0;font-size:.92rem;font-weight:600;line-height:1.65;color:var(--ink-soft);word-break:keep-all}
+.pay-note strong{color:var(--ink)}
+.pay-note a{color:var(--brand-ink);font-weight:700;text-underline-offset:3px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.actions .btn-primary{grid-column:1/-1}
+.preview{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.preview summary{min-height:44px;display:flex;align-items:center;font-size:14.5px;font-weight:700;cursor:pointer;color:var(--brand-ink);-webkit-tap-highlight-color:transparent}
+.preview pre{margin:4px 0 8px;padding:12px 14px;border-radius:14px;background:var(--surface-2);font-family:inherit;font-size:13.5px;font-weight:500;line-height:1.65;white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text}
+
+/* ── 버튼 ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:12px 18px;border:1px solid transparent;border-radius:999px;font-size:15.5px;font-weight:700;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .1s,box-shadow .15s,background .15s;word-break:keep-all}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--brand);color:var(--on-brand);box-shadow:var(--shadow-brand)}
+.btn-primary:active{box-shadow:none}
+.btn-sec{background:var(--surface);color:var(--ink);border-color:var(--line-strong);box-shadow:var(--shadow-sm)}
+.btn-green{background:var(--brand);color:var(--on-brand);box-shadow:var(--shadow-brand)}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* ── 농협택배 배송조회 ── */
+.track{margin-top:18px}
+.flow{list-style:none;display:flex;flex-direction:column;gap:14px;margin:18px 0 0;padding:0}
+.flow li{display:flex;align-items:flex-start;gap:12px}
+.flow .num{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:15px;font-weight:800;line-height:1}
+.flow strong{display:block;font-size:16px;line-height:1.35;word-break:keep-all}
+.flow .desc{display:block;font-size:14px;font-weight:600;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+.track-box{display:flex;flex-direction:column;gap:10px;margin-top:18px;padding:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:20px}
+.track-box label{font-size:14.5px;font-weight:700}
+.track-row{display:flex;gap:8px}
+.track-row input{flex:1;min-width:0;font-size:17px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.track-row .btn{flex:none;min-height:52px;padding:10px 18px;font-size:15px}
+.hint{margin:0;font-size:13px;font-weight:500;line-height:1.6;color:var(--ink-soft);word-break:keep-all}
+.steps-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;padding:0;list-style:none}
+.steps-line li{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;line-height:1.4}
+.steps-line span{padding:5px 11px;border-radius:999px;background:var(--brand-soft);border:1px solid var(--brand-soft-line);color:var(--brand-ink)}
+
+/* ── 농장 소개 ── */
+.about{display:grid;gap:22px;align-items:center}
+.card-photo{margin:0 auto;width:100%;max-width:220px;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-md);background:var(--surface)}
+.card-photo img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.about-body p{margin:8px 0 0;font-weight:600;color:var(--ink-soft);word-break:keep-all}
+.facts{margin:16px 0 0;display:grid;gap:0}
+.facts > div{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.facts > div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{flex:none;width:82px;font-size:13.5px;font-weight:700;color:var(--ink-soft)}
+.facts dd{margin:0;font-size:15px;font-weight:600;word-break:keep-all}
+.facts a{color:var(--brand-ink);font-weight:700;text-underline-offset:3px}
+
+.foot{margin-top:42px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.75;color:var(--ink-soft);text-align:center;word-break:keep-all}
+.foot p{margin:0}
+.foot strong{color:var(--ink);font-weight:700}
+
+/* ── 아래 고정 주문 바 & 토스트 ── */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bar-bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:var(--shadow-bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1088px;margin:0 auto}
+.bar-total{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.bar-label{font-size:12.5px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+.bar-val{font-size:21px;font-weight:800;color:var(--berry);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-val.bump{animation:bump .22s ease-out}
+@keyframes bump{0%{transform:scale(1)}45%{transform:scale(1.1)}100%{transform:scale(1)}}
+.bar .btn{flex:none;min-height:50px;padding:10px 18px;font-size:15px;white-space:nowrap}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--bar-h,112px) + 12px);z-index:60;max-width:calc(100vw - 28px);width:max-content;padding:12px 18px;border-radius:16px;background:var(--toast-bg);color:var(--toast-fg);font-size:14.5px;font-weight:700;line-height:1.45;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity .18s ease,transform .18s ease;word-break:keep-all}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── 넓은 화면 ── */
+@media (min-width:700px){
+  .page{padding-left:26px;padding-right:26px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .product{border-radius:26px}
+  .product-media{padding:10px 10px 0}
+  .product-photo{border-radius:18px}
+  .thumbs{gap:6px;margin-top:10px;padding:0 2px 2px}
+  .product-body{padding:15px 16px 18px;gap:5px}
+  .product-body h3{font-size:1.35rem}
+  .product-body .desc{font-size:.88rem;line-height:1.5}
+  .opts{gap:8px;padding-top:14px}
+  .opt{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px 7px 14px;border-radius:16px}
+  .opt-info{flex-direction:column;align-items:flex-start;gap:1px;line-height:1.25}
+  .opt-label{font-size:14px;white-space:normal;overflow:visible}
+  .opt-price{font-size:16.5px}
+  .stepper{justify-content:flex-start;gap:2px}
+  .qty{min-width:2.2ch;font-size:18px}
+  .seasons{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .form-grid .full{grid-column:1/-1}
+  .about{grid-template-columns:220px 1fr;gap:32px}
+  .card-photo{margin:0}
+}
+@media (min-width:760px){
+  .hero{grid-template-columns:1.05fr .95fr;align-items:center;gap:36px;padding-top:24px}
+  .hero-photo{justify-self:end;max-width:430px}
+  .checkout{gap:22px}
+  .sheet{padding:26px 26px 28px}
+  .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .flow li{flex-direction:column;gap:9px}
+  .track-box{display:grid;grid-template-columns:1fr auto;align-items:end}
+  .track-box label,.track-box .hint{grid-column:1/-1}
+  .track-row{grid-column:1}
+  .track-box > .btn{grid-column:2;min-height:52px}
+}
+@media (min-width:980px){
+  .checkout{grid-template-columns:1.2fr .8fr;align-items:start}
+}
+@media (min-width:1040px){
+  .products{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .product{border-radius:20px}
+  .product-media{padding:6px 6px 0}
+  .product-photo{border-radius:14px}
+  .product-body{padding:11px 11px 13px;gap:3px}
+  .product-body h3{font-size:1.02rem}
+  .product-body .desc{font-size:.78rem;line-height:1.42}
+  .opts{gap:6px;padding-top:10px}
+  .opt{flex-direction:column;align-items:stretch;gap:4px;padding:7px 6px 6px;border-radius:13px}
+  .opt-info{flex-direction:row;align-items:baseline;justify-content:space-between;gap:4px;line-height:1.2}
+  .opt-label{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .opt-price{font-size:14.5px}
+  .stepper{justify-content:center;gap:4px}
+  .qty{min-width:1.8ch;font-size:16px}
+}
+@media (max-width:345px){
+  .opt-label{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- 머리말: 농장 소개 -->
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="loc">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+        제주 애월읍 어림비로 155
+      </p>
+      <h1>
+        <span class="h1-line">바리메농부와</span>
+        <span class="h1-line"><em>육지며느리</em></span>
+      </h1>
+      <p class="lead">직접 재배한 제주산 농산물, 농부가 직접 보내드립니다.</p>
+      <ul class="badges">
+        <li class="badge badge-ship">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+          농협택배 농장직배송 · 전 상품 무료배송
+        </li>
+        <li class="badge badge-tax">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9 8h6M9 12h6"/></svg>
+          현금영수증 발급 가능
+        </li>
+      </ul>
+      <a class="hero-link" href="#items">오늘의 작물 보기
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+    </div>
+    <figure class="hero-photo">
+      <img src="img/hero.jpg" width="1080" height="1350" alt="제주 밭에서 갓 수확해 노란 상자에 가득 담긴 윤기 나는 보라색 콜라비와 초록 잎" fetchpriority="high">
+      <figcaption class="hero-cap"><span class="dot" aria-hidden="true"></span>밭에서 갓 딴 싱싱한 콜라비</figcaption>
+    </figure>
+  </header>
+
+  <main>
+
+    <!-- 오늘 주문 가능한 상품 -->
+    <section id="items" aria-labelledby="items-title">
+      <div class="sec-head">
+        <h2 id="items-title">오늘 주문할 수 있어요</h2>
+        <p>수량을 골라 담으면 아래 <strong>무료배송 · 총액</strong>을 바로 계산해 드려요.</p>
+      </div>
+
+      <div class="grid products">
+
+        <article class="product" aria-labelledby="p-kohlrabi">
+          <div class="product-media">
+            <div class="product-photo">
+              <img class="gallery-main" src="img/kohlrabi.jpg" width="900" height="900" alt="노란 장갑에 든 윤기 나는 보라색 제주산 콜라비" decoding="async">
+            </div>
+            <div class="thumbs" role="group" aria-label="제주산 콜라비 사진 고르기">
+              <button type="button" class="thumb is-active" aria-pressed="true" data-src="img/kohlrabi.jpg" data-alt="노란 장갑에 든 윤기 나는 보라색 제주산 콜라비"><img src="img/kohlrabi.jpg" alt="" width="900" height="900"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/kohlrabi-6.jpg" data-alt="돌담 위 나무 도마에 반으로 썬 제주산 콜라비 단면과 동그랗게 썬 콜라비 슬라이스"><img src="img/kohlrabi-6.jpg" alt="" width="900" height="900" loading="lazy"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/kohlrabi-3.jpg" data-alt="택배 상자에 가지런히 담긴 보라색 제주산 콜라비 아홉 개"><img src="img/kohlrabi-3.jpg" alt="" width="900" height="900" loading="lazy"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/kohlrabi-4.jpg" data-alt="밭에서 갓 딴 콜라비를 수확 상자 위에서 들고 있는 모습"><img src="img/kohlrabi-4.jpg" alt="" width="900" height="900" loading="lazy"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/kohlrabi-5.jpg" data-alt="노란 수확 상자 가득 담긴 햇살 아래 보라색 제주산 콜라비"><img src="img/kohlrabi-5.jpg" alt="" width="900" height="900" loading="lazy"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/kohlrabi-2.jpg" data-alt="제주 밭에서 노란 장갑으로 들어 올린 초록 잎 달린 보라색 콜라비"><img src="img/kohlrabi-2.jpg" alt="" width="900" height="900" loading="lazy"></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <h3 id="p-kohlrabi">제주산 콜라비</h3>
+            <p class="desc">제주 밭에서 키운 아삭한 콜라비</p>
+            <div class="opts">
+              <div class="opt" data-opt="kol-big" data-product="제주산 콜라비" data-label="대과 (10kg)" data-price="20000" data-qty="0">
+                <div class="opt-info">
+                  <span class="opt-label">대과 (10kg)</span>
+                  <span class="opt-price">20,000<small>원</small></span>
+                </div>
+                <div class="stepper" role="group" aria-label="제주산 콜라비 대과 10kg 수량">
+                  <button type="button" class="step-btn" data-step="-1" aria-label="제주산 콜라비 대과 10kg 빼기" disabled>−</button>
+                  <output class="qty" aria-live="polite">0</output>
+                  <button type="button" class="step-btn plus" data-step="1" aria-label="제주산 콜라비 대과 10kg 담기">+</button>
+                </div>
+              </div>
+              <div class="opt" data-opt="kol-10" data-product="제주산 콜라비" data-label="상품 10kg" data-price="25000" data-qty="0">
+                <div class="opt-info">
+                  <span class="opt-label">상품 10kg</span>
+                  <span class="opt-price">25,000<small>원</small></span>
+                </div>
+                <div class="stepper" role="group" aria-label="제주산 콜라비 상품 10kg 수량">
+                  <button type="button" class="step-btn" data-step="-1" aria-label="제주산 콜라비 상품 10kg 빼기" disabled>−</button>
+                  <output class="qty" aria-live="polite">0</output>
+                  <button type="button" class="step-btn plus" data-step="1" aria-label="제주산 콜라비 상품 10kg 담기">+</button>
+                </div>
+              </div>
+              <div class="opt" data-opt="kol-15" data-product="제주산 콜라비" data-label="상품 15kg" data-price="35000" data-qty="0">
+                <div class="opt-info">
+                  <span class="opt-label">상품 15kg</span>
+                  <span class="opt-price">35,000<small>원</small></span>
+                </div>
+                <div class="stepper" role="group" aria-label="제주산 콜라비 상품 15kg 수량">
+                  <button type="button" class="step-btn" data-step="-1" aria-label="제주산 콜라비 상품 15kg 빼기" disabled>−</button>
+                  <output class="qty" aria-live="polite">0</output>
+                  <button type="button" class="step-btn plus" data-step="1" aria-label="제주산 콜라비 상품 15kg 담기">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" aria-labelledby="p-beet">
+          <div class="product-media">
+            <div class="product-photo">
+              <img class="gallery-main" src="img/beet.jpg" width="900" height="900" alt="햇살 아래 손에 든 제주산 생비트의 선홍빛 단면" decoding="async">
+            </div>
+            <div class="thumbs" role="group" aria-label="생비트 사진 고르기">
+              <button type="button" class="thumb is-active" aria-pressed="true" data-src="img/beet.jpg" data-alt="햇살 아래 손에 든 제주산 생비트의 선홍빛 단면"><img src="img/beet.jpg" alt="" width="900" height="900"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/beet-2.jpg" data-alt="햇살 아래 손에 들고 있는 반짝이는 빨간 제주산 생비트"><img src="img/beet-2.jpg" alt="" width="900" height="900" loading="lazy"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/beet-3.jpg" data-alt="노란 상자 가득 담긴 붉은 제주산 생비트"><img src="img/beet-3.jpg" alt="" width="900" height="900" loading="lazy"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/beet-4.jpg" data-alt="제주 밭에서 갓 뽑아 올린 흙 묻은 제주산 생비트"><img src="img/beet-4.jpg" alt="" width="900" height="900" loading="lazy"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/beet-5.jpg" data-alt="도마 위에서 손에 든 선홍빛 제주산 생비트 슬라이스 세 조각"><img src="img/beet-5.jpg" alt="" width="900" height="900" loading="lazy"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/beet-6.jpg" data-alt="제주 생비트 밭 앞에서 손에 든 진홍빛 생비트 슬라이스 두 조각"><img src="img/beet-6.jpg" alt="" width="900" height="900" loading="lazy"></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <h3 id="p-beet">생비트</h3>
+            <p class="desc">제주 밭에서 갓 캐낸 싱싱한 생비트</p>
+            <div class="opts">
+              <div class="opt" data-opt="beet10" data-product="생비트" data-label="10kg" data-price="30000" data-qty="0">
+                <div class="opt-info">
+                  <span class="opt-label">10kg</span>
+                  <span class="opt-price">30,000<small>원</small></span>
+                </div>
+                <div class="stepper" role="group" aria-label="생비트 10kg 수량">
+                  <button type="button" class="step-btn" data-step="-1" aria-label="생비트 10kg 빼기" disabled>−</button>
+                  <output class="qty" aria-live="polite">0</output>
+                  <button type="button" class="step-btn plus" data-step="1" aria-label="생비트 10kg 담기">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" aria-labelledby="p-beetjuice">
+          <div class="product-media">
+            <div class="product-photo">
+              <img class="gallery-main" src="img/beetjuice.jpg" width="900" height="900" alt="종이컵에 따르고 있는 진한 보랏빛 비트즙과 100% 제주산 비트 상자" decoding="async">
+            </div>
+            <div class="thumbs" role="group" aria-label="진한 비트즙 사진 고르기">
+              <button type="button" class="thumb is-active" aria-pressed="true" data-src="img/beetjuice.jpg" data-alt="종이컵에 따르고 있는 진한 보랏빛 비트즙과 100% 제주산 비트 상자"><img src="img/beetjuice.jpg" alt="" width="900" height="900"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/beetjuice-2.jpg" data-alt="제주 돌담 위에서 손에 든 종이컵 속 진한 빨간 비트즙"><img src="img/beetjuice-2.jpg" alt="" width="900" height="900" loading="lazy"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/beetjuice-3.jpg" data-alt="파란 하늘 아래 제주 돌담 앞에서 든 비트즙 파우치 두 개"><img src="img/beetjuice-3.jpg" alt="" width="900" height="900" loading="lazy"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/beetjuice-4.jpg" data-alt="비트즙 상자 위에 놓인 레드비트즙 효능 안내문"><img src="img/beetjuice-4.jpg" alt="" width="900" height="900" loading="lazy"></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <h3 id="p-beetjuice">진한 비트즙</h3>
+            <p class="desc">제주산 비트를 그대로 담은 진한 비트즙</p>
+            <div class="opts">
+              <div class="opt" data-opt="bj50" data-product="진한 비트즙" data-label="50포" data-price="40000" data-qty="0">
+                <div class="opt-info">
+                  <span class="opt-label">50포</span>
+                  <span class="opt-price">40,000<small>원</small></span>
+                </div>
+                <div class="stepper" role="group" aria-label="진한 비트즙 50포 수량">
+                  <button type="button" class="step-btn" data-step="-1" aria-label="진한 비트즙 50포 빼기" disabled>−</button>
+                  <output class="qty" aria-live="polite">0</output>
+                  <button type="button" class="step-btn plus" data-step="1" aria-label="진한 비트즙 50포 담기">+</button>
+                </div>
+              </div>
+              <div class="opt" data-opt="bj100" data-product="진한 비트즙" data-label="100포" data-price="80000" data-qty="0">
+                <div class="opt-info">
+                  <span class="opt-label">100포</span>
+                  <span class="opt-price">80,000<small>원</small></span>
+                </div>
+                <div class="stepper" role="group" aria-label="진한 비트즙 100포 수량">
+                  <button type="button" class="step-btn" data-step="-1" aria-label="진한 비트즙 100포 빼기" disabled>−</button>
+                  <output class="qty" aria-live="polite">0</output>
+                  <button type="button" class="step-btn plus" data-step="1" aria-label="진한 비트즙 100포 담기">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" aria-labelledby="p-halfhalf">
+          <div class="product-media">
+            <div class="product-photo">
+              <img class="gallery-main" src="img/halfhalf.jpg" width="900" height="900" alt="빨간 라벨에 콜 비트 15kg이라고 적힌 박스에 제주산 콜라비와 생비트가 반반씩 담긴 모습" decoding="async">
+            </div>
+            <div class="thumbs" role="group" aria-label="콜라비 + 비트 반반 사진 고르기">
+              <button type="button" class="thumb is-active" aria-pressed="true" data-src="img/halfhalf.jpg" data-alt="빨간 라벨에 콜 비트 15kg이라고 적힌 박스에 제주산 콜라비와 생비트가 반반씩 담긴 모습"><img src="img/halfhalf.jpg" alt="" width="900" height="900"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/kohlrabi-6.jpg" data-alt="돌담 위 나무 도마에 반으로 썬 제주산 콜라비 단면과 동그랗게 썬 콜라비 슬라이스"><img src="img/kohlrabi-6.jpg" alt="" width="900" height="900" loading="lazy"></button>
+              <button type="button" class="thumb" aria-pressed="false" data-src="img/beet-5.jpg" data-alt="도마 위에서 손에 든 선홍빛 제주산 생비트 슬라이스 세 조각"><img src="img/beet-5.jpg" alt="" width="900" height="900" loading="lazy"></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <h3 id="p-halfhalf">콜라비 + 비트 반반</h3>
+            <p class="desc">제주산 콜라비와 생비트를 반반씩 담은 15kg 세트</p>
+            <div class="opts">
+              <div class="opt" data-opt="half-15" data-product="콜라비 + 비트 반반" data-label="15kg" data-price="35000" data-qty="0">
+                <div class="opt-info">
+                  <span class="opt-label">15kg</span>
+                  <span class="opt-price">35,000<small>원</small></span>
+                </div>
+                <div class="stepper" role="group" aria-label="콜라비 + 비트 반반 15kg 수량">
+                  <button type="button" class="step-btn" data-step="-1" aria-label="콜라비 + 비트 반반 15kg 빼기" disabled>−</button>
+                  <output class="qty" aria-live="polite">0</output>
+                  <button type="button" class="step-btn plus" data-step="1" aria-label="콜라비 + 비트 반반 15kg 담기">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 계절별 대표 작물 -->
+    <section id="season" aria-labelledby="season-title">
+      <div class="sec-head">
+        <h2 id="season-title">계절별 대표 작물</h2>
+        <p>출하 시기 미리보기 · 때가 되면 주문이 열려요.</p>
+      </div>
+      <div class="grid seasons">
+        <article class="season">
+          <div class="season-photo">
+            <img src="img/cherry.jpg" width="720" height="900" alt="제주산 체리" loading="lazy" decoding="async">
+            <span class="season-when">5~6월</span>
+          </div>
+          <div class="season-body">
+            <h3>제주산 체리</h3>
+            <p>한입에 터지는 새콤달콤한 제주 체리</p>
+          </div>
+        </article>
+        <article class="season">
+          <div class="season-photo">
+            <img src="img/corn.jpg" width="400" height="500" alt="껍질을 벗긴 노란 초당옥수수" loading="lazy" decoding="async">
+            <span class="season-when">6~7월</span>
+          </div>
+          <div class="season-body">
+            <h3>초당옥수수</h3>
+            <p>생으로도 먹는 달콤하고 아삭한 옥수수</p>
+          </div>
+        </article>
+        <article class="season">
+          <div class="season-photo">
+            <img src="img/pumpkin.jpg" width="720" height="900" alt="반으로 잘라 속을 보인 노란 미니밤호박" loading="lazy" decoding="async">
+            <span class="season-when">7월</span>
+          </div>
+          <div class="season-body">
+            <h3>미니밤호박</h3>
+            <p>밤처럼 포근하고 달콤한 미니밤호박</p>
+          </div>
+        </article>
+        <article class="season">
+          <div class="season-photo">
+            <img src="img/broccoli.jpg" width="500" height="625" alt="밭에서 수확한 초록빛 브로콜리" loading="lazy" decoding="async">
+            <span class="season-when">11월</span>
+          </div>
+          <div class="season-body">
+            <h3>브로콜리</h3>
+            <p>제주 겨울 밭에서 키운 싱싱한 브로콜리</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 주문서 & 입금 -->
+    <div class="checkout">
+
+      <section id="order" class="sheet" aria-labelledby="order-title">
+        <h2 id="order-title">주문서</h2>
+        <p class="sheet-intro">받으실 분 정보를 적어 주시면 주문서에 자동으로 담겨요.</p>
+
+        <form id="orderForm" novalidate autocomplete="on">
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">받는 분 성함<span class="req">필수</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="예) 홍길동">
+            </div>
+            <div class="field">
+              <label for="f-phone">연락처<span class="req">필수</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 010-1234-5678">
+            </div>
+            <div class="field full">
+              <label for="f-addr">배송 주소<span class="req">필수</span></label>
+              <input id="f-addr" name="address" type="text" autocomplete="street-address" placeholder="도로명 주소와 동·호수까지 적어 주세요">
+            </div>
+            <div class="field full">
+              <label for="f-sender">보내는 분<span class="opt-tag">선택</span></label>
+              <input id="f-sender" name="sender" type="text" autocomplete="off" placeholder="선물하실 때 보내는 분 성함">
+            </div>
+          </div>
+
+          <fieldset class="receipt">
+            <legend>현금영수증</legend>
+            <div class="seg">
+              <label>
+                <input type="radio" name="receipt" id="crNone" value="none" checked>
+                <span class="seg-txt">신청 안 함</span>
+              </label>
+              <label>
+                <input type="radio" name="receipt" id="crUse" value="use">
+                <span class="seg-txt">현금영수증 신청</span>
+              </label>
+            </div>
+            <div class="field" id="crField" hidden>
+              <label for="f-cr">현금영수증 번호 (휴대폰번호 또는 현금영수증 번호)</label>
+              <input id="f-cr" name="receiptNo" type="text" inputmode="numeric" autocomplete="off" placeholder="예) 010-1234-5678">
+            </div>
+          </fieldset>
+
+          <div class="field memo">
+            <label for="f-memo">요청사항<span class="opt-tag">선택</span></label>
+            <textarea id="f-memo" name="memo" rows="3" placeholder="예) 문 앞에 놓아 주세요, 배송 요청 시간 등"></textarea>
+          </div>
+        </form>
+      </section>
+
+      <section id="pay" class="sheet" aria-labelledby="pay-title">
+        <h2 id="pay-title">입금 계좌 &amp; 주문서 보내기</h2>
+
+        <div class="bank">
+          <div class="bank-info">
+            <span class="bank-name">농협</span><strong class="bank-acct">352-1374-0026-13</strong>
+            <span class="bank-holder">예금주 박순영</span>
+          </div>
+          <button type="button" class="btn btn-sec" id="copyAcct">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            계좌번호 복사
+          </button>
+        </div>
+
+        <p class="pay-note">
+          주문서를 보내고 위 계좌로 입금해 주시면, 입금 확인 후 <strong>농협택배 농장직배송</strong>으로 보내드려요.
+          발송부터 배송 완료까지는 아래 <a href="#track">농협택배 배송조회</a>에서 확인하실 수 있어요.
+          (현금영수증 발급 가능)
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary sms-link" href="sms:010-2641-8977">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3.2l1.6 4-2 1.4a12.4 12.4 0 0 0 5.7 5.7l1.4-2 4 1.6v3.2a1.8 1.8 0 0 1-1.9 1.8C10.4 19.2 4.8 13.6 4.8 5.4a1.8 1.8 0 0 1 1.8-1.9z"/></svg>
+            문자로 주문서 보내기
+          </a>
+          <button type="button" class="btn btn-sec" id="copyOrder">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            주문서 복사하기
+          </button>
+          <a class="btn btn-sec" id="dmBtn" href="https://ig.me/m/jeju_barime_farmer" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19l.9-3.6A7.5 7.5 0 1 1 20 11.5z"/></svg>
+            인스타 DM 보내기
+          </a>
+        </div>
+
+        <details class="preview">
+          <summary>보낼 주문서 미리 보기</summary>
+          <pre id="orderPreview"></pre>
+          <p class="hint">문자·DM이 열리지 않으면 위 글자를 길게 눌러 복사해 보내 주세요.</p>
+        </details>
+      </section>
+
+    </div>
+
+    <!-- 농협택배 배송조회 -->
+    <section id="track" class="sheet track" aria-labelledby="track-title">
+      <h2 id="track-title">농협택배 배송조회</h2>
+      <p class="sheet-intro">주문한 농산물이 발송된 뒤 <strong>발송부터 배송 완료까지</strong> 실시간으로 확인하세요.</p>
+
+      <ol class="flow">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <div><strong>주문 · 입금 확인</strong><span class="desc">주문서를 보내고 농협 계좌로 입금해 주세요.</span></div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <div><strong>농장직배송 발송 · 운송장번호 안내</strong><span class="desc">제주 밭에서 농협택배로 바로 보내고, 운송장번호를 문자로 알려드려요.</span></div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <div><strong>배송 완료까지 조회</strong><span class="desc">운송장번호를 넣고 농협택배 공식 조회 화면을 열어 확인하세요.</span></div>
+        </li>
+      </ol>
+
+      <div class="track-box">
+        <label for="trackNo">운송장번호</label>
+        <div class="track-row">
+          <input id="trackNo" type="text" inputmode="numeric" autocomplete="off" placeholder="숫자만 입력 (하이픈 제외)">
+          <button type="button" class="btn btn-sec" id="copyTrack">복사</button>
+        </div>
+        <a class="btn btn-green" id="trackLink" href="https://ex.nhlogis.co.kr/dlvy/dlvy/view.do" target="_blank" rel="noopener">농협택배 배송조회 열기</a>
+        <p class="hint">운송장번호를 입력하면 농협택배 공식 조회 화면에서 바로 결과가 열려요. ‘-’를 뺀 숫자만 입력해 주세요. 운송장번호는 발송 안내 문자를 확인해 주세요.</p>
+      </div>
+
+      <ul class="steps-line" aria-label="농협택배 배송 단계">
+        <li><span>출고준비</span></li>
+        <li><span>집하완료</span></li>
+        <li><span>간선이동</span></li>
+        <li><span>배송출발</span></li>
+        <li><span>배송완료</span></li>
+      </ul>
+      <p class="hint" style="margin-top:12px">농협택배 고객센터 1588-0011 (제휴택배사 한진택배) · 조회는 농협택배 공식 홈페이지(ex.nhlogis.co.kr)에서 이루어져요.</p>
+    </section>
+
+    <!-- 농장 소개 -->
+    <section id="about" class="about" aria-labelledby="about-title">
+      <figure class="card-photo">
+        <img src="img/card.jpg" width="440" height="660" alt="바리메농부와 육지며느리 농장 명함" loading="lazy" decoding="async">
+      </figure>
+      <div class="about-body">
+        <h2 id="about-title">바리메농부와 육지며느리</h2>
+        <p>제주 애월읍 어림비로 155. 바리메농부와 육지며느리가 제주 밭에서 직접 키운 작물을 손님께 바로 보내드립니다.</p>
+        <dl class="facts">
+          <div><dt>농장</dt><dd>제주 애월읍 어림비로 155</dd></div>
+          <div><dt>인스타그램</dt><dd><a href="https://www.instagram.com/jeju_barime_farmer/" target="_blank" rel="noopener">@jeju_barime_farmer</a></dd></div>
+          <div><dt>입금 계좌</dt><dd>농협 352-1374-0026-13 (예금주 박순영)</dd></div>
+          <div><dt>세무</dt><dd>현금영수증 발급 가능</dd></div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p><strong>바리메농부와 육지며느리</strong> · 제주 애월읍 어림비로 155 · 인스타그램 @jeju_barime_farmer</p>
+    <p>농협택배 농장직배송 · 전 상품 무료배송 · 현금영수증 발급 가능</p>
+    <p>입금 계좌: 농협 352-1374-0026-13 (예금주 박순영)</p>
+  </footer>
+
+</div>
+
+<!-- 아래 고정 바 -->
+<div class="bar" id="orderBar">
+  <div class="bar-inner">
+    <div class="bar-total">
+      <span class="bar-label">무료배송 · 총</span>
+      <strong class="bar-val" id="totalText" aria-live="polite">0원</strong>
+    </div>
+    <a class="btn btn-primary sms-link" href="sms:010-2641-8977">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3.2l1.6 4-2 1.4a12.4 12.4 0 0 0 5.7 5.7l1.4-2 4 1.6v3.2a1.8 1.8 0 0 1-1.9 1.8C10.4 19.2 4.8 13.6 4.8 5.4a1.8 1.8 0 0 1 1.8-1.9z"/></svg>
+      문자로 주문서 보내기
+    </a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  var ACCOUNT_TEXT = '농협 352-1374-0026-13 (예금주: 박순영)';
+  var SMS_NUMBER = '010-2641-8977';
+  var TRACK_BASE = 'https://ex.nhlogis.co.kr/dlvy/dlvy/view.do';
+
+  var toastEl = $('#toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+  }
+
+  function won(n) {
+    return Number(n).toLocaleString('ko-KR') + '원';
+  }
+
+  /* ---------- 상품 사진 갤러리 ---------- */
+  $$('.thumbs').forEach(function (group) {
+    var card = group.closest('.product');
+    var main = card ? card.querySelector('.gallery-main') : null;
+    if (!main) return;
+    $$('.thumb', group).forEach(function (t) {
+      t.addEventListener('click', function () {
+        $$('.thumb', group).forEach(function (o) {
+          o.classList.remove('is-active');
+          o.setAttribute('aria-pressed', 'false');
+        });
+        t.classList.add('is-active');
+        t.setAttribute('aria-pressed', 'true');
+        main.src = t.dataset.src;
+        main.alt = t.dataset.alt || '';
+        main.classList.remove('swap');
+        void main.offsetWidth;
+        main.classList.add('swap');
+      });
+    });
+  });
+
+  /* ---------- 수량 & 합계 ---------- */
+  var lastTotal = 0;
+
+  function getItems() {
+    return $$('.opt').map(function (o) {
+      return {
+        name: o.dataset.product,
+        label: o.dataset.label,
+        price: Number(o.dataset.price),
+        qty: Number(o.dataset.qty || 0)
+      };
+    }).filter(function (i) { return i.qty > 0; });
+  }
+
+  function getTotal() {
+    return getItems().reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+  }
+
+  function refresh() {
+    var total = getTotal();
+    var totalEl = $('#totalText');
+    totalEl.textContent = won(total);
+    if (total !== lastTotal) {
+      totalEl.classList.remove('bump');
+      void totalEl.offsetWidth;
+      totalEl.classList.add('bump');
+      lastTotal = total;
+    }
+    updateSmsLinks();
+    var preview = $('#orderPreview');
+    if (preview) preview.textContent = buildOrderText();
+  }
+
+  $$('.opt').forEach(function (opt) {
+    opt.addEventListener('click', function (e) {
+      var btn = e.target.closest('.step-btn');
+      if (!btn) return;
+      var v = Number(opt.dataset.qty || 0) + Number(btn.dataset.step);
+      v = Math.max(0, Math.min(99, v));
+      opt.dataset.qty = String(v);
+      opt.querySelector('.qty').textContent = String(v);
+      opt.classList.toggle('is-picked', v > 0);
+      opt.querySelector('.step-btn[data-step="-1"]').disabled = (v === 0);
+      refresh();
+    });
+  });
+
+  /* ---------- 입력값 ---------- */
+  function digitsOf(s) { return String(s || '').replace(/\D/g, ''); }
+  function val(id) { return ($(id).value || '').trim(); }
+
+  function formValues() {
+    var useReceipt = $('#crUse').checked;
+    return {
+      name: val('#f-name'),
+      phone: val('#f-phone'),
+      addr: val('#f-addr'),
+      sender: val('#f-sender'),
+      useReceipt: useReceipt,
+      cr: useReceipt ? val('#f-cr') : '',
+      memo: val('#f-memo')
+    };
+  }
+
+  function buildOrderText() {
+    var items = getItems();
+    var v = formValues();
+    var total = getTotal();
+    var lines = ['[바리메농부 직거래 주문서]'];
+    items.forEach(function (it, idx) {
+      lines.push((idx + 1) + '. ' + it.name + ' ' + it.label + ' × ' + it.qty + ' = ' + won(it.price * it.qty));
+    });
+    lines.push('무료배송 · 총 ' + won(total));
+    lines.push('배송: 농협택배 농장직배송');
+    lines.push('');
+    lines.push('받는 분: ' + v.name);
+    lines.push('연락처: ' + v.phone);
+    lines.push('배송 주소: ' + v.addr);
+    if (v.sender) lines.push('보내는 분: ' + v.sender);
+    lines.push('현금영수증: ' + (v.useReceipt ? v.cr : '신청 안 함'));
+    if (v.memo) lines.push('요청사항: ' + v.memo.replace(/\s*\n\s*/g, ' / '));
+    lines.push('입금 계좌: ' + ACCOUNT_TEXT);
+    return lines.join('\n');
+  }
+
+  function updateSmsLinks() {
+    var href = 'sms:' + SMS_NUMBER + '?body=' + encodeURIComponent(buildOrderText());
+    $$('.sms-link').forEach(function (a) { a.setAttribute('href', href); });
+  }
+
+  /* ---------- 확인 ---------- */
+  function validate() {
+    if (getItems().length === 0) {
+      return { ok: false, msg: '먼저 주문할 상품의 수량을 + 로 담아주세요.', el: null, scroll: '#items' };
+    }
+    var v = formValues();
+    if (!v.name) return { ok: false, msg: '받는 분 성함을 입력해 주세요.', el: $('#f-name') };
+    if (digitsOf(v.phone).length < 9) return { ok: false, msg: '연락처를 정확하게 입력해 주세요. (예: 010-1234-5678)', el: $('#f-phone') };
+    if (v.addr.length < 3) return { ok: false, msg: '배송 주소를 입력해 주세요. (도로명·동·호수까지)', el: $('#f-addr') };
+    if (v.useReceipt && digitsOf(v.cr).length < 8) return { ok: false, msg: '현금영수증 번호(휴대폰번호)를 입력해 주세요.', el: $('#f-cr') };
+    return { ok: true };
+  }
+
+  function showProblem(v) {
+    toast(v.msg);
+    var target = v.el || (v.scroll ? $(v.scroll) : null);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (v.el) {
+        target.classList.add('is-invalid');
+        setTimeout(function () { target.classList.remove('is-invalid'); }, 2400);
+        setTimeout(function () { try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); } }, 300);
+      }
+    }
+  }
+
+  /* ---------- 복사 ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px;';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* ---------- 상품 · 옵션 검증 뒤 문자 보내기 ---------- */
+  $$('.sms-link').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var v = validate();
+      if (!v.ok) {
+        e.preventDefault();
+        showProblem(v);
+        return;
+      }
+      updateSmsLinks();
+      /* 문자 앱이 본문을 못 받을 때(또는 앱 화면처럼 sms: 가 안 열릴 때)를 위해 미리 복사해 둠 */
+      copyText(buildOrderText()).then(function (ok) {
+        if (ok) toast('주문서를 복사했어요. 문자 앱에 붙여넣어 보낼 수도 있어요.');
+      });
+      /* 유효하면 기본 동작으로 문자 앱이 열림 */
+    });
+  });
+
+  /* ---------- 계좌번호 복사 ---------- */
+  $('#copyAcct').addEventListener('click', function () {
+    copyText(ACCOUNT_TEXT).then(function (ok) {
+      toast(ok ? '농협 계좌번호를 복사했어요.' : '복사가 안 됐어요. 계좌번호를 길게 눌러 직접 복사해 주세요.');
+    });
+  });
+
+  /* ---------- 주문서 복사 ---------- */
+  $('#copyOrder').addEventListener('click', function () {
+    var v = validate();
+    if (!v.ok) { showProblem(v); return; }
+    copyText(buildOrderText()).then(function (ok) {
+      toast(ok ? '주문서를 복사했어요. 문자·카톡·DM에 붙여넣어 보내 주세요.' : '복사가 안 됐어요. 화면의 주문서를 직접 확인해 주세요.');
+    });
+  });
+
+  /* ---------- 인스타 DM ---------- */
+  $('#dmBtn').addEventListener('click', function (e) {
+    var v = validate();
+    if (!v.ok) { e.preventDefault(); showProblem(v); return; }
+    copyText(buildOrderText()).then(function (ok) {
+      toast(ok ? '주문서를 복사했어요. 인스타 DM에 붙여넣어 보내 주세요.' : '인스타 DM 창이 열려요. 주문서는 ‘주문서 복사하기’로 복사해 주세요.');
+    });
+  });
+
+  /* ---------- 현금영수증 ---------- */
+  var crField = $('#crField');
+  function syncReceipt() {
+    var use = $('#crUse').checked;
+    crField.hidden = !use;
+    if (use) {
+      setTimeout(function () { try { $('#f-cr').focus({ preventScroll: true }); } catch (e) { $('#f-cr').focus(); } }, 60);
+    }
+  }
+  $$('input[name="receipt"]').forEach(function (r) { r.addEventListener('change', syncReceipt); });
+
+  /* ---------- 입력할 때마다 갱신 ---------- */
+  $$('#orderForm input, #orderForm textarea').forEach(function (el) {
+    el.addEventListener('input', function () {
+      el.classList.remove('is-invalid');
+      refresh();
+    });
+  });
+
+  /* ---------- 농협택배 배송조회 ---------- */
+  var trackNo = $('#trackNo');
+  var trackLink = $('#trackLink');
+
+  function syncTrack() {
+    var d = digitsOf(trackNo.value).slice(0, 12);
+    if (trackNo.value !== d) trackNo.value = d;
+    trackLink.setAttribute('href', d ? (TRACK_BASE + '?invNo=' + encodeURIComponent(d)) : TRACK_BASE);
+  }
+  trackNo.addEventListener('input', function () {
+    trackNo.classList.remove('is-invalid');
+    syncTrack();
+  });
+  trackLink.addEventListener('click', function () {
+    var d = digitsOf(trackNo.value).slice(0, 12);
+    if (!d) {
+      toast('운송장번호를 넣으면 조회 결과로 바로 열려요. 열린 화면에 직접 입력하셔도 돼요.');
+    }
+  });
+  $('#copyTrack').addEventListener('click', function () {
+    var d = digitsOf(trackNo.value).slice(0, 12);
+    if (!d) {
+      toast('조회할 운송장번호를 먼저 입력해 주세요.');
+      trackNo.classList.add('is-invalid');
+      setTimeout(function () { trackNo.classList.remove('is-invalid'); }, 2400);
+      trackNo.focus();
+      return;
+    }
+    copyText(d).then(function (ok) {
+      toast(ok ? '운송장번호를 복사했어요.' : '복사가 안 됐어요. 운송장번호를 길게 눌러 직접 복사해 주세요.');
+    });
+  });
+
+  /* ---------- 아래 고정 바 높이를 토스트 위치에 반영 ---------- */
+  function syncBarHeight() {
+    var h = $('#orderBar').offsetHeight;
+    document.documentElement.style.setProperty('--bar-h', h + 'px');
+  }
+
+  syncReceipt();
+  syncTrack();
+  refresh();
+  syncBarHeight();
+  window.addEventListener('resize', syncBarHeight);
+  window.addEventListener('load', syncBarHeight);
+})();
+</script>
+</body>
+</html>
