@@ -25,6 +25,7 @@
 <meta name="twitter:image" content="https://dud20140.github.io/barime/img/hero.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" async></script>
 <style>
 /*
   ✦ 바리메농부와 육지며느리 — 제주 애월 직거래 농산물 (2026 에디토리얼 D2C 리디자인)
@@ -239,6 +240,11 @@ section{scroll-margin-top:12px}
 .field input::placeholder,.field textarea::placeholder,.track-row input::placeholder{color:var(--ink-3);opacity:1;font-weight:400}
 .field input:focus,.field textarea:focus,.track-row input:focus{outline:none;background:var(--surface);border-color:var(--forest);box-shadow:0 0 0 3px var(--forest-soft)}
 .field input.is-invalid,.field textarea.is-invalid,.track-row input.is-invalid{border-color:var(--beet);background:var(--surface);box-shadow:0 0 0 3px var(--beet-soft)}
+.addr-search-row{display:flex;align-items:stretch;gap:8px;min-width:0}
+.addr-search-row input{flex:1 1 auto;min-width:0}
+.addr-search-btn{flex:0 0 auto;min-height:52px;padding:10px 14px;gap:5px;font-size:.84rem;white-space:nowrap;border-radius:14px}
+.addr-search-btn .ico{width:16px;height:16px}
+.field-hint{margin:0;font-size:.74rem;font-weight:400;line-height:1.5;color:var(--ink-3);word-break:keep-all}
 .memo{margin-top:16px}
 
 .bank{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;padding:16px;margin-top:18px;background:var(--cream);border-radius:18px}
@@ -686,7 +692,15 @@ section{scroll-margin-top:12px}
               </div>
               <div class="field full">
                 <label for="f-addr">배송 주소<span class="req">필수</span></label>
-                <input id="f-addr" name="address" type="text" autocomplete="street-address" placeholder="도로명 주소와 동·호수까지 적어 주세요">
+                <div class="addr-search-row">
+                  <input id="f-addr" name="address" type="text" autocomplete="off" placeholder="‘주소 검색’을 누르거나 직접 입력">
+                  <button type="button" class="btn btn-sec addr-search-btn" id="addrSearchBtn">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+                    주소 검색
+                  </button>
+                </div>
+                <input id="f-addr-detail" name="address-detail" type="text" autocomplete="address-line2" aria-label="상세주소 (동·호수 등)" placeholder="상세주소 (동·호수 등)">
+                <p class="field-hint">‘주소 검색’으로 도로명 주소를 찾으면 상세주소 칸으로 넘어가요. 직접 적어도 돼요.</p>
               </div>
               <div class="field full">
                 <label for="f-sender">보내는 분<span class="opt-tag">선택</span></label>
@@ -947,9 +961,14 @@ section{scroll-margin-top:12px}
       name: val('#f-name'),
       phone: val('#f-phone'),
       addr: val('#f-addr'),
+      addrDetail: val('#f-addr-detail'),
       sender: val('#f-sender'),
       memo: val('#f-memo')
     };
+  }
+
+  function fullAddress(v) {
+    return [v.addr, v.addrDetail].filter(function (s) { return !!s; }).join(' ');
   }
 
   function buildOrderText() {
@@ -965,7 +984,7 @@ section{scroll-margin-top:12px}
     lines.push('');
     lines.push('받는 분: ' + v.name);
     lines.push('연락처: ' + v.phone);
-    lines.push('배송 주소: ' + v.addr);
+    lines.push('배송 주소: ' + fullAddress(v));
     if (v.sender) lines.push('보내는 분: ' + v.sender);
     if (v.memo) lines.push('요청사항: ' + v.memo.replace(/\s*\n\s*/g, ' / '));
     return lines.join('\n');
@@ -1025,6 +1044,58 @@ section{scroll-margin-top:12px}
       return false;
     }
   }
+
+  /* ---------- 도로명 주소 검색 (다음 우편번호 서비스) ---------- */
+  var addrInput = $('#f-addr');
+  var addrDetail = $('#f-addr-detail');
+  var addrSearchBtn = $('#addrSearchBtn');
+  var POSTCODE_SRC = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+  var postcodePromise = null;
+
+  function loadPostcode() {
+    if (window.daum && window.daum.Postcode) return Promise.resolve(true);
+    if (postcodePromise) return postcodePromise;
+    postcodePromise = new Promise(function (resolve) {
+      var s = document.createElement('script');
+      s.src = POSTCODE_SRC;
+      s.async = true;
+      s.onload = function () { resolve(!!(window.daum && window.daum.Postcode)); };
+      s.onerror = function () { postcodePromise = null; resolve(false); };
+      document.head.appendChild(s);
+    });
+    return postcodePromise;
+  }
+
+  function applyAddress(data) {
+    data = data || {};
+    var zip = data.zonecode || data.postcode || '';
+    var base = data.roadAddress || data.jibunAddress || data.address || '';
+    var building = data.buildingName || '';
+    if (building && data.apartment !== 'Y' && base.indexOf(building) === -1) {
+      base += ' (' + building + ')';
+    }
+    addrInput.value = ((zip ? '[' + zip + '] ' : '') + base).trim();
+    addrInput.classList.remove('is-invalid');
+    refresh();
+    if (addrDetail) {
+      try { addrDetail.focus({ preventScroll: true }); } catch (err) { addrDetail.focus(); }
+    }
+  }
+
+  function openAddressSearch() {
+    loadPostcode().then(function (ok) {
+      if (!ok || !(window.daum && window.daum.Postcode)) {
+        toast('주소 검색을 불러오지 못했어요. 주소 칸에 직접 적어 주세요.');
+        addrInput.focus();
+        return;
+      }
+      new window.daum.Postcode({
+        oncomplete: function (data) { applyAddress(data); }
+      }).open({ popupKey: 'barimePostcode', autoClose: true });
+    });
+  }
+
+  addrSearchBtn.addEventListener('click', openAddressSearch);
 
   /* ---------- 상품 · 옵션 검증 뒤 문자 보내기 ---------- */
   $$('.sms-link').forEach(function (a) {
