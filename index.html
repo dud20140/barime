@@ -58,6 +58,8 @@
   --beet-soft:rgba(155,34,66,0.08);
   --btn-bg:#1B4332;
   --btn-fg:#FFFFFF;
+  --copy-bg:#9B2242;
+  --copy-fg:#FFFFFF;
   --focus:#1B4332;
   --bar-bg:rgba(255,255,255,0.88);
   --shadow-bar:0 -1px 0 var(--line), 0 -8px 24px rgba(0,0,0,0.05);
@@ -83,6 +85,8 @@
     --beet-soft:rgba(230,138,160,0.12);
     --btn-bg:#2F7254;
     --btn-fg:#FFFFFF;
+    --copy-bg:#C2476B;
+    --copy-fg:#FFFFFF;
     --focus:#8FCCA9;
     --bar-bg:rgba(20,25,21,0.88);
     --shadow-bar:0 -1px 0 var(--line), 0 -8px 24px rgba(0,0,0,0.4);
@@ -259,12 +263,16 @@ section{scroll-margin-top:12px}
 .field-hint{margin:0;font-size:.74rem;font-weight:400;line-height:1.5;color:var(--ink-3);word-break:keep-all}
 .memo{margin-top:16px}
 
-.bank{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;padding:16px;margin-top:18px;background:var(--cream);border-radius:18px}
-.bank-info{min-width:0}
-.bank-name{display:inline-block;margin-right:7px;font-size:.72rem;font-weight:700;letter-spacing:0.01em;color:var(--forest);vertical-align:middle}
-.bank-acct{display:inline-block;font-size:clamp(1.28rem,5.8vw,1.55rem);font-weight:700;letter-spacing:-0.02em;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:middle;color:var(--ink)}
-.bank-holder{display:block;margin-top:3px;font-size:.8rem;font-weight:400;color:var(--ink-2)}
-.bank .btn{min-height:44px;padding:8px 14px;font-size:.82rem}
+.bank{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:18px 16px 14px;margin-top:18px;background:var(--cream);border:1px solid var(--line);border-radius:20px}
+.bank-head{display:flex;align-items:center;gap:8px}
+.bank-name{display:inline-flex;align-items:center;min-height:26px;padding:2px 11px;border-radius:999px;background:var(--btn-bg);color:var(--btn-fg);font-size:.78rem;font-weight:700;letter-spacing:0.01em;line-height:1.2}
+.bank-holder{font-size:.82rem;font-weight:500;line-height:1.3;color:var(--ink-2)}
+.bank-acct{display:block;font-size:clamp(1.5rem,7.2vw,1.9rem);font-weight:700;letter-spacing:-0.025em;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);-webkit-user-select:all;user-select:all}
+.bank .bank-copy{width:100%;min-height:58px;padding:14px 16px;margin-top:2px;border-radius:16px;background:var(--copy-bg);color:var(--copy-fg);font-size:1.02rem;font-weight:700;letter-spacing:-0.02em;box-shadow:0 6px 16px rgba(155,34,66,.2)}
+.bank .bank-copy .ico{width:20px;height:20px}
+.bank .bank-copy.is-copied{background:var(--btn-bg);color:var(--btn-fg);box-shadow:none}
+@media (hover:hover){.bank .bank-copy:hover{filter:brightness(1.1)}}
+.bank-help{margin:0;font-size:.76rem;font-weight:400;line-height:1.5;color:var(--ink-2);text-align:center;word-break:keep-all}
 .contact{margin:14px 0 0;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .contact-row{display:flex;flex-direction:column;gap:1px;padding:11px 0;border-top:1px solid var(--line)}
 .contact-row:first-child{border-top:0}
@@ -275,6 +283,10 @@ section{scroll-margin-top:12px}
 .copy-mini{min-height:44px;padding:6px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:.76rem;font-weight:600;cursor:pointer;touch-action:manipulation;transition:transform .1s ease,border-color .15s ease,color .15s ease}
 .copy-mini:hover{border-color:var(--forest);color:var(--forest)}
 .copy-mini:active{transform:scale(.96)}
+.order-acct{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-top:14px;padding:6px 8px 6px 12px;background:var(--cream);border:1px solid var(--line);border-radius:14px}
+.order-acct-label{font-size:.72rem;font-weight:600;line-height:1.4;color:var(--ink-3);white-space:nowrap}
+.order-acct-num{font-size:.86rem;font-weight:700;letter-spacing:-0.015em;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.order-acct .copy-mini{margin-left:auto;padding:4px 12px;font-size:.76rem}
 .pay-note{margin-top:14px;font-size:.85rem;font-weight:400;line-height:1.7;color:var(--ink-2)}
 .pay-note strong{font-weight:600;color:var(--ink)}
 .pay-note a{font-weight:600;color:var(--forest);text-underline-offset:3px}
@@ -644,6 +656,11 @@ section{scroll-margin-top:12px}
         <section id="order" class="sheet" aria-labelledby="order-title">
           <h2 class="sheet-title" id="order-title">주문서</h2>
           <p class="sheet-intro">받으실 분 정보를 적어 주시면 주문서에 자동으로 담겨요.</p>
+          <p class="order-acct">
+            <span class="order-acct-label">입금 계좌</span>
+            <strong class="order-acct-num">농협 352-1374-0026-13</strong>
+            <button type="button" class="copy-mini" data-copy-acct>복사</button>
+          </p>
 
           <form id="orderForm" novalidate autocomplete="on">
             <div class="form-grid">
@@ -684,14 +701,15 @@ section{scroll-margin-top:12px}
           <h2 class="sheet-title" id="pay-title">입금 계좌 &amp; 주문서 보내기</h2>
 
           <div class="bank">
-            <div class="bank-info">
-              <span class="bank-name">농협</span><strong class="bank-acct">352-1374-0026-13</strong>
-              <span class="bank-holder">예금주 박순영</span>
+            <div class="bank-head">
+              <span class="bank-name">농협</span><span class="bank-holder">예금주 박순영</span>
             </div>
-            <button type="button" class="btn btn-sec" id="copyAcct">
+            <strong class="bank-acct">352-1374-0026-13</strong>
+            <button type="button" class="btn bank-copy" id="copyAcct" data-copy-acct>
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-              계좌번호 복사
+              <span class="bank-copy-label">농협 계좌번호 한 번에 복사</span>
             </button>
+            <p class="bank-help">누르면 계좌번호만 복사돼요. 은행 앱에 붙여넣으세요.</p>
           </div>
 
           <dl class="contact" aria-label="주문 · 문의 연락처">
@@ -860,7 +878,7 @@ section{scroll-margin-top:12px}
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
-  var ACCOUNT_TEXT = '농협 352-1374-0026-13 (예금주: 박순영)';
+  var ACCOUNT_NUMBER = '352-1374-0026-13';
   var SMS_NUMBER = '010-2641-8977';
   var FARM_ADDRESS = '제주특별자치도 제주시 애월읍 어림비로 155';
   var TRACK_BASE = 'https://ex.nhlogis.co.kr/dlvy/dlvy/view.do';
@@ -1017,27 +1035,42 @@ section{scroll-margin-top:12px}
 
   /* ---------- 복사 ---------- */
   function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    /* 1) 문서 선택 + execCommand 복사: 사용자 탭 제스처 안에서 곧바로 실행돼 인스타·카카오 인앱 브라우저/웹뷰에서도 먹힘 */
+    var legacyOk = legacyCopy(text);
+    /* 2) Clipboard API: https 보안 컨텍스트의 최신 브라우저 */
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        return navigator.clipboard.writeText(text).then(
+          function () { return true; },
+          function () { return legacyOk; }
+        );
+      } catch (e) { return Promise.resolve(legacyOk); }
     }
-    return Promise.resolve(legacyCopy(text));
+    return Promise.resolve(legacyOk);
   }
   function legacyCopy(text) {
+    var ta = null;
+    var active = document.activeElement;
+    var ok = false;
     try {
-      var ta = document.createElement('textarea');
+      ta = document.createElement('textarea');
       ta.value = text;
       ta.setAttribute('readonly', '');
-      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px;';
+      ta.setAttribute('aria-hidden', 'true');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;font-size:16px;';
       document.body.appendChild(ta);
       ta.focus();
       ta.select();
       ta.setSelectionRange(0, text.length);
-      var ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      return ok;
+      ok = document.execCommand('copy');
     } catch (e) {
-      return false;
+      ok = false;
     }
+    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+    if (active && active.focus) {
+      try { active.focus({ preventScroll: true }); } catch (e2) {}
+    }
+    return ok;
   }
 
   /* ---------- 도로명 주소 검색 (다음 우편번호 서비스) ---------- */
@@ -1130,11 +1163,30 @@ section{scroll-margin-top:12px}
     });
   });
 
-  /* ---------- 계좌번호 복사 ---------- */
-  $('#copyAcct').addEventListener('click', function () {
-    copyText(ACCOUNT_TEXT).then(function (ok) {
-      toast(ok ? '농협 계좌번호를 복사했어요.' : '복사가 안 됐어요. 계좌번호를 길게 눌러 직접 복사해 주세요.');
+  /* ---------- 계좌번호 복사 (입금 계좌 카드 · 주문서 상단) ---------- */
+  function copyAccount(btn) {
+    copyText(ACCOUNT_NUMBER).then(function (ok) {
+      if (!ok) {
+        toast('복사가 안 됐어요. 계좌번호를 길게 눌러 직접 복사해 주세요.');
+        return;
+      }
+      toast('복사 완료! 은행 앱에 붙여넣으세요.');
+      if (!btn || btn.getAttribute('data-copied') === '1') return;
+      var label = btn.querySelector('.bank-copy-label') || btn;
+      var original = label.textContent;
+      btn.setAttribute('data-copied', '1');
+      btn.classList.add('is-copied');
+      label.textContent = btn.classList.contains('bank-copy') ? '복사 완료! ✓' : '복사 완료';
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        label.textContent = original;
+        btn.classList.remove('is-copied');
+        btn.removeAttribute('data-copied');
+      }, 2400);
     });
+  }
+  $$('[data-copy-acct]').forEach(function (btn) {
+    btn.addEventListener('click', function () { copyAccount(btn); });
   });
 
   /* ---------- 전화번호 복사 ---------- */
